@@ -99,27 +99,34 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px;margin:0 4px;border:1px 
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 }}
 </script>
-\n<!-- Mobile controls layer -->
-<style id="mobile-controls-style">:root{--mobile-accent:#e6ad45;}
+<!-- Mobile controls layer -->
+<style id="mobile-controls-style">
+:root{--mobile-accent:#e6ad45;}
 #mobile-controls{display:none}
-@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){
-  #mobile-controls{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:inherit;--mc-bg:rgba(9,8,18,.72);--mc-border:color-mix(in srgb,var(--mobile-accent) 72%,white 28%);--mc-glow:color-mix(in srgb,var(--mobile-accent) 24%,transparent);}
-  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:154px;height:154px;pointer-events:auto;touch-action:none;}
-  #mobile-controls button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--mc-border);border-radius:16px;background:var(--mc-bg);box-shadow:0 5px 0 rgba(0,0,0,.28),0 0 18px var(--mc-glow);color:#fff;font:800 21px/1 inherit;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;}
-  #mobile-controls button:active,#mobile-controls button.mc-held{transform:translateY(3px) scale(.96);background:color-mix(in srgb,var(--mobile-accent) 35%,#111 65%);}
-  #mobile-controls .up{left:51px;top:0}.left{left:0;top:51px}.down{left:51px;top:102px}.right{left:102px;top:51px}
-  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none;}
-  #mobile-controls .mc-actions button{pointer-events:auto;width:58px;height:58px;border-radius:50%;font-size:14px;letter-spacing:.02em;}
-  #mobile-controls .mc-primary{right:0;bottom:48px;background:color-mix(in srgb,var(--mobile-accent) 48%,#15121d 52%);font-size:20px!important}
-  #mobile-controls .mc-secondary{right:74px;bottom:0}.mc-util{right:74px;bottom:96px}.mc-dash{right:0;bottom:0}
-  #mobile-controls .mc-look{position:absolute;inset:0;pointer-events:none;touch-action:none;z-index:0;}
-  #mobile-controls .mc-label{position:absolute;left:50%;bottom:max(5px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff9;font-size:11px;white-space:nowrap;pointer-events:none}
-  #mobile-start{position:absolute;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 46px));transform:translateX(-50%);padding:10px 20px;border:2px solid var(--mc-border);border-radius:99px;background:var(--mc-bg);color:#fff;font:800 15px/1 inherit;box-shadow:0 4px 0 #0006;pointer-events:auto;}
-  @media (orientation:landscape) and (max-height:520px){#mobile-controls .mc-pad{transform:scale(.8);transform-origin:left bottom}#mobile-controls .mc-actions{transform:scale(.8);transform-origin:right bottom}#mobile-start{top:calc(env(safe-area-inset-top) + 10px)}}
+#mobile-rotate{display:none}
+@media (pointer:coarse),(max-width:900px),(orientation:landscape) and (max-height:540px){
+  /* ขยับหลอดแรงกาย/ไฟฉายขึ้นด้านบนซ้ายใต้ช่องผ้ายันต์ ไม่ให้ปุ่มเดินบัง */
+  #bars{left:max(14px,env(safe-area-inset-left));top:78px;bottom:auto;width:165px;gap:6px}
+  #say{bottom:18%;font-size:15px}
+  .screen{overflow-y:auto}
+  #hud.on ~ #mobile-controls{display:block;position:fixed;inset:0;z-index:20;pointer-events:none;font-family:inherit}
+  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:140px;height:140px;border:2px solid #e6ad4588;border-radius:50%;background:radial-gradient(circle,#e6ad4522 0 28%,#04060c99 29% 100%);pointer-events:auto;touch-action:none}
+  #mobile-controls .mc-pad button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border:2px solid #e6ad45;border-radius:50%;background:#1c1713dd;color:#e6ad45;font:800 18px/1 inherit;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+  #mobile-controls .up{left:46px;top:4px}#mobile-controls .left{left:4px;top:46px}#mobile-controls .down{left:46px;bottom:4px}#mobile-controls .right{right:4px;top:46px}
+  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:144px;height:132px;pointer-events:none}
+  #mobile-controls .mc-actions button{position:absolute;pointer-events:auto;display:grid;place-items:center;width:56px;height:56px;border:2px solid #e6ad45;border-radius:50%;background:#1b100fdd;color:#e8dcc4;font:700 13px/1 inherit;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+  #mobile-controls .mc-use{right:0;bottom:0;width:64px;height:64px;background:#61150fdd}
+  #mobile-controls .mc-light{right:72px;bottom:0}
+  #mobile-controls .mc-run{right:0;bottom:72px}
+  #mobile-controls button:active,#mobile-controls button.mc-held{transform:scale(.93);background:#e6ad45;color:#140d0a}
 }
-</style>
-<style id="mobile-theme-2">:root{--mobile-accent:#e6ad45;}.mc-theme-ritual button{border-radius:50% 50% 45% 45%;border-color:#e6ad45;background:radial-gradient(circle,#33291f,#0b0a0d 72%);box-shadow:inset 0 0 0 2px #e6ad4533,0 0 14px #e6ad4544;color:#e8dcc4}.mc-theme-ritual .mc-pad button{width:48px;height:48px}.mc-theme-ritual .mc-primary{border-radius:50% 50% 8px 8px;background:#61150f}</style><style id="mobile-landscape-style">#mobile-rotate{display:none}@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:800px){#mobile-rotate{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,#e6ad45 22%,#090712 78%),#05040b 70%);color:#fff;text-align:center;font-family:inherit}#mobile-rotate .rotate-mark{width:74px;height:74px;border:3px solid #e6ad45;border-radius:22px;display:grid;place-items:center;font-size:42px;color:#e6ad45;transform:rotate(-35deg);box-shadow:0 0 25px color-mix(in srgb,#e6ad45 45%,transparent)}#mobile-rotate strong{font-size:clamp(20px,6vw,30px)}#mobile-rotate span{opacity:.75;font-size:14px}#mobile-controls{visibility:hidden!important;pointer-events:none!important}}@media (orientation:landscape) and (pointer:coarse){#mobile-rotate{display:none!important}}</style><style id="mobile-context-controls">@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){#mobile-controls .mc-pad{width:158px;height:158px;border:2px solid #e6ad4588;border-radius:50%;background:radial-gradient(circle,#e6ad4522 0 28%,#04060c99 29% 100%);box-shadow:inset 0 0 0 10px #0008}#mobile-controls .mc-pad button{width:48px;height:48px;border-radius:50%;background:#1c1713;color:#e6ad45}#mobile-controls .mc-actions{width:190px;height:190px}#mobile-controls .mc-actions button{border-radius:50% 50% 8px 8px;background:#1b100f;border-color:#e6ad45;color:#e8dcc4}#mobile-controls .mc-primary{width:72px;height:72px;background:#61150f}#mobile-controls .mc-label{background:#04060ccc;color:#e6ad45}}</style></head>
-<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>หมุนจอเป็นแนวนอน</strong><span>เกม 2 ออกแบบสำหรับการเล่นแบบ Landscape</span></div>
+@media (orientation:portrait) and (pointer:coarse){
+  #mobile-rotate:not(.dismissed){position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(9,7,18,.92);color:#fff;text-align:center;font-family:inherit}
+  #mobile-rotate .rotate-mark{width:68px;height:68px;border:3px solid #e6ad45;border-radius:20px;display:grid;place-items:center;font-size:38px;color:#e6ad45}
+  #mobile-rotate button{margin-top:6px;padding:8px 18px;border-radius:99px;border:1.5px solid #e6ad45;background:rgba(230,173,69,.18);color:#e8dcc4;font:600 14px/1.3 inherit;cursor:pointer}
+}
+</style></head>
+<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>แนะนำหมุนจอเป็นแนวนอน</strong><span>เพื่อมุมมองเต็มจอ</span><button type="button" onclick="this.parentElement.classList.add('dismissed')">เล่นแนวตั้งเลย</button></div>
 <canvas id="view" tabindex="0"></canvas>
 
 <div id="hud">
@@ -1562,12 +1569,20 @@ function drawTitle() {
 })();
 if (location.hash === '#debug') window.__g = { THREE, scene, camera, renderer, player, ai, kr, pret, pr, keys, items, talis, tick, interact, startRitual, capture, pretAppear, strike, findPath, losClear, navLine, navB, collide, boxes, circles, bananas, A, SFX, audioInit, updateAudio, render: () => composer.render(.016), get state() { return state; }, set state(v) { state = v; }, get yants() { return yants; }, set yants(v) { yants = v; }, get fps() { return lastFps; }, get danger() { return danger; }, newGame, begin, SPOTS, BAT_SPOTS, floorAt, storm, autoK: () => autoK, stats, flash, hemi, moon, krL, playerLayer, startChase };
 </script>
-\n<div id="mobile-controls" class="mc-theme-ritual" aria-label="ยันต์ · ปุ่มควบคุมมือถือ">
-  <div class="mc-look" aria-hidden="true"></div><div class="mc-pad" aria-label="เดิน">
-   <button class="up" data-key="ArrowUp" aria-label="เดินขึ้น">▲</button><button class="left" data-key="ArrowLeft" aria-label="เดินซ้าย">◀</button><button class="down" data-key="ArrowDown" aria-label="เดินลง">▼</button><button class="right" data-key="ArrowRight" aria-label="เดินขวา">▶</button></div>
-  <div class="mc-actions" aria-label="ยันต์"><button class="mc-primary" data-key="Space" aria-label="เดิน">เดิน</button><button class="mc-secondary" data-key="KeyE" aria-label="เก็บ">เก็บ</button><button class="mc-util" data-key="KeyF" aria-label="ไฟฉาย">ไฟฉาย</button><button class="mc-dash" data-key="ShiftLeft" aria-label="วิ่ง">วิ่ง</button></div>
-  <button id="mobile-start" aria-label="เข้าบ้าน">เข้าบ้าน</button><div class="mc-label">ยันต์ · ลากฉากเพื่อหมุนมุมมอง</div></div>
-<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':undefined,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});const start=document.getElementById('mobile-start');start.addEventListener('click',()=>{const b=document.querySelector('#play:not([disabled]),#start:not([disabled]),#bStart:not([disabled]),#begin:not([disabled])');if(b){start.style.display='none';b.click()}else{key('Enter',true);setTimeout(()=>key('Enter',false),60)}});document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('#mobile-controls'))return;root._drag=true;root._lx=e.clientX;root._ly=e.clientY;document.querySelector('canvas')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointermove',e=>{if(!root._drag||e.target.closest('#mobile-controls'))return;const dx=e.clientX-root._lx,dy=e.clientY-root._ly;root._lx=e.clientX;root._ly=e.clientY;if(dx||dy)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointerup',e=>{if(!root._drag)return;root._drag=false;document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true})})();</script>
+<div id="mobile-controls" aria-label="ปุ่มควบคุมมือถือ">
+  <div class="mc-pad" aria-label="เดิน">
+    <button type="button" class="up" data-key="KeyW" aria-label="เดินหน้า">▲</button>
+    <button type="button" class="left" data-key="KeyA" aria-label="ซ้าย">◀</button>
+    <button type="button" class="down" data-key="KeyS" aria-label="ถอยหลัง">▼</button>
+    <button type="button" class="right" data-key="KeyD" aria-label="ขวา">▶</button>
+  </div>
+  <div class="mc-actions" aria-label="การกระทำ">
+    <button type="button" class="mc-use" data-key="KeyE" aria-label="เก็บ/สำรวจ">เก็บ</button>
+    <button type="button" class="mc-light" data-key="KeyF" aria-label="ไฟฉาย">ไฟฉาย</button>
+    <button type="button" class="mc-run" data-key="ShiftLeft" aria-label="วิ่ง">วิ่ง</button>
+  </div>
+</div>
+<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();e.stopPropagation();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});let dragId=null,lx=0,ly=0;document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||e.target.closest('#mobile-controls,button')||dragId!==null)return;dragId=e.pointerId;lx=e.clientX;ly=e.clientY},{passive:true});document.addEventListener('pointermove',e=>{if(e.pointerId!==dragId)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(dx||dy)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx*1.4,movementY:dy*1.4,clientX:e.clientX,clientY:e.clientY}))},{passive:true});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerId===dragId)dragId=null},{passive:true}))})();</script>
 </body>
 </html>
 
